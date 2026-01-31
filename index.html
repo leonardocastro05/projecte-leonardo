@@ -2,29 +2,83 @@
 <html lang="ca">
 <head>
   <meta charset="UTF-8">
-  <title>Llista de tasques (Firebase + Netlify)</title>
+  <title>🏎️ F1 Task Manager - MSManager</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- Firebase SDK (v9 mòduls compat) -->
   <script src="https://www.gstatic.com/firebasejs/9.6.11/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.6.11/firebase-firestore-compat.js"></script>
 </head>
 <body>
+  <div class="racing-bg"></div>
+  
   <div class="container">
-    <h1>Llista de tasques</h1>
+    <header class="header">
+      <div class="logo">
+        <span class="logo-icon">🏁</span>
+        <div class="logo-text">
+          <h1>F1 TASK MANAGER</h1>
+          <span class="subtitle">by MSManager</span>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat-box">
+          <span class="stat-number" id="total-tasks">0</span>
+          <span class="stat-label">Total</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-number" id="completed-tasks">0</span>
+          <span class="stat-label">Completades</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-number" id="pending-tasks">0</span>
+          <span class="stat-label">Pendents</span>
+        </div>
+      </div>
+    </header>
 
-    <form id="form-tasca">
-      <input type="text" id="input-tasca" placeholder="Afegeix una tasca..." autocomplete="off" required>
-      <button type="submit">Afegir</button>
-    </form>
+    <div class="pit-stop-section">
+      <h2 class="section-title"><span class="title-icon">⚙️</span> PIT STOP - Nova Tasca</h2>
+      <form id="form-tasca">
+        <div class="input-group">
+          <input type="text" id="input-tasca" placeholder="Escriu la teva tasca..." autocomplete="off" required>
+          <select id="priority-select">
+            <option value="normal">🟢 Normal</option>
+            <option value="important">🟡 Important</option>
+            <option value="urgent">🔴 Urgent</option>
+          </select>
+          <button type="submit">
+            <span class="btn-icon">🏎️</span>
+            <span>AFEGIR</span>
+          </button>
+        </div>
+      </form>
+    </div>
 
-    <ul id="llista-tasques"></ul>
+    <div class="race-track-section">
+      <h2 class="section-title"><span class="title-icon">🏆</span> CIRCUIT DE TASQUES</h2>
+      <div class="filter-buttons">
+        <button class="filter-btn active" data-filter="all">Totes</button>
+        <button class="filter-btn" data-filter="pending">Pendents</button>
+        <button class="filter-btn" data-filter="completed">Completades</button>
+      </div>
+      <ul id="llista-tasques"></ul>
+      <div class="empty-state" id="empty-state">
+        <span class="empty-icon">🏁</span>
+        <p>No hi ha tasques al circuit!</p>
+        <span class="empty-subtitle">Afegeix la teva primera tasca per començar la cursa</span>
+      </div>
+    </div>
 
-    <p class="info">
-      Les tasques es guarden a Firebase Firestore.
-    </p>
+    <footer class="footer">
+      <p>🏎️ F1 Task Manager | Powered by Firebase</p>
+      <p class="footer-link">Part of <strong>MSManager</strong> Project</p>
+    </footer>
   </div>
 
   <script src="app.js"></script>
